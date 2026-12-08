@@ -2,7 +2,7 @@ name: Build RESTREAM Android APK
 on:
   push:
     branches: [main]
-    paths: ['restream/android/**', '.github/workflows/android.yml']
+    paths: ['android/**', '.github/workflows/android.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -19,10 +19,10 @@ jobs:
         with:
           gradle-version: '8.7'
       - name: Build debug APK
-        working-directory: restream/android
+        working-directory: android
         run: gradle assembleDebug --no-daemon --stacktrace
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: restream-apk
-          path: restream/android/app/build/outputs/apk/debug/app-debug.apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
